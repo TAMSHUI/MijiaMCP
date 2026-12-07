@@ -12,3 +12,5 @@ GitHub: https://github.com/TAMSHUI/MijiaMCP
 
 See `README.md` for local STDIO usage. Do not run multiple direct mijia processes
 alongside the shared broker.
+
+Sibling Microsoft 365 MCP source: [`M365MCP`](https://github.com/TAMSHUI/M365MCP).
