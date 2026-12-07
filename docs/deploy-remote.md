@@ -3,6 +3,13 @@
 This repository ships a two-process layout under `remote/` that does not depend on
 PersonalHub-MCP gateway aggregation.
 
+## Client URL
+
+`https://mcp.matrixfly.org/MijiaMCP`
+
+Shared hostname with M365; Tunnel path-prefix routing. Origin mounts Streamable HTTP at
+**`/MijiaMCP`** on `127.0.0.1:3001` (no extra `/mcp` suffix).
+
 ## Processes
 
 1. **Broker singleton** — owns the in-process Mi Home adapter and a private Unix socket:
@@ -23,24 +30,27 @@ PersonalHub-MCP gateway aggregation.
    python -m mijia_mcp_http --config /path/to/mijia-mcp.json
    ```
 
-   Listens on `127.0.0.1:3001/mcp` by default (see config). Proxies tool calls to the
-   broker over the Unix socket. Remote tool names are prefixed with `mijia_`; login and
-   admin tools are not exposed remotely.
+   Listens on `127.0.0.1:3001/MijiaMCP`. Proxies tool calls to the broker over the Unix
+   socket. Remote tool names are prefixed with `mijia_`; login and admin tools are not
+   exposed remotely.
 
 ## Configuration
 
 Copy `deploy/mijia-mcp.example.json`, set Access `issuer`, `audience`, and `email`,
-and point `mijia_socket` at `broker.sock` in `--socket-dir`. Restrict the file to
-mode `0600`.
+`"public_host": "mcp.matrixfly.org"`, and point `mijia_socket` at `broker.sock`.
+Restrict the file to mode `0600`.
 
-## Cloudflare Tunnel
+## Cloudflare Tunnel (single hostname)
 
-Create a dedicated Access application for the public hostname (for example
-`mijia-mcp.matrixfly.org`) and route it to `http://127.0.0.1:3001`. Clients should use:
+| Public path | Origin |
+|---|---|
+| `mcp.matrixfly.org/M365MCP*` | `http://127.0.0.1:3000` |
+| `mcp.matrixfly.org/MijiaMCP*` | `http://127.0.0.1:3001` |
 
-`https://mijia-mcp.matrixfly.org/mcp`
+Do not use `mijia-mcp.matrixfly.org`. Auth fails closed: **401** without a valid JWT,
+**503** when JWKS cannot be fetched.
 
-Auth fails closed: **401** without a valid JWT, **503** when JWKS cannot be fetched.
+Smoke: `curl -sS -o /dev/null -w "%{http_code}" https://mcp.matrixfly.org/MijiaMCP` → `401`.
 
 ## macOS launchd
 
@@ -49,11 +59,7 @@ Install plists from `deploy/`:
 - `local.personal.mijia-broker` — broker; `--app` → Services `.../mijia/app`
 - `local.personal.mijia-mcp` — HTTP on port 3001
 
-Adjust paths in the plists to match your Services layout (`.../mijia/http` for the
-`remote/` venv and `PYTHONPATH`).
-
-**Stop order:** unload or stop **HTTP first**, then the **broker**, so in-flight MCP
-sessions finish before the adapter shuts down.
+**Stop order:** unload or stop **HTTP first**, then the **broker**.
 
 ## Local stdio clients
 

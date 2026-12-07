@@ -4,7 +4,7 @@
 
 一个基于 `mijiaAPI 3.x` 的产品化米家 MCP 服务。它不再要求客户端先理解 `did`、`siid/piid/aiid` 这些协议细节，而是优先面向“家庭、房间、设备名、场景名”提供更自然的查询和控制能力。
 
-**公网 HTTP MCP（独立部署）：** 见 [REMOTE.md](REMOTE.md) 与 [docs/deploy-remote.md](docs/deploy-remote.md)。推荐客户端 URL：`https://mijia-mcp.matrixfly.org/mcp`（专用 Cloudflare Access + Tunnel → `127.0.0.1:3001`）。`remote/` 包含 broker 与 HTTP 两进程，无需 PersonalHub 网关聚合。
+**公网 HTTP MCP（独立部署）：** 见 [REMOTE.md](REMOTE.md) 与 [docs/deploy-remote.md](docs/deploy-remote.md)。客户端 URL：`https://mcp.matrixfly.org/MijiaMCP`（与 M365 共用 `mcp.matrixfly.org`，Tunnel 按路径转到 `127.0.0.1:3001/MijiaMCP`）。`remote/` 包含 broker 与 HTTP 两进程，无需 PersonalHub 网关聚合。
 
 ## 本机部署与后续开发
 

@@ -66,10 +66,10 @@ class AccessTests(unittest.IsolatedAsyncioTestCase):
         return jwt.encode(claims, key or self.first, algorithm="RS256", headers={"kid": kid})
 
     async def request(self, token):
-        return await self.client.post("/mcp", headers={"Cf-Access-Jwt-Assertion": token})
+        return await self.client.post("/MijiaMCP", headers={"Cf-Access-Jwt-Assertion": token})
 
     async def test_signed_matching_assertion_is_required(self):
-        self.assertEqual((await self.client.post("/mcp")).status_code, 401)
+        self.assertEqual((await self.client.post("/MijiaMCP")).status_code, 401)
         self.assertEqual(self.fetches, 0)
         responses = await asyncio.gather(*(self.request(self.token()) for _ in range(10)))
         self.assertEqual([item.status_code for item in responses], [200] * 10)
@@ -97,7 +97,7 @@ class AccessTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await self.request(token)).status_code, 401)
         valid = self.token()
         response = await self.client.post(
-            "/mcp", headers=[("Cf-Access-Jwt-Assertion", valid), ("Cf-Access-Jwt-Assertion", valid)],
+            "/MijiaMCP", headers=[("Cf-Access-Jwt-Assertion", valid), ("Cf-Access-Jwt-Assertion", valid)],
         )
         self.assertEqual(response.status_code, 401)
         self.assertEqual(self.forwarded, 0)

@@ -2,7 +2,7 @@
   "issuer": "https://YOUR_TEAM.cloudflareaccess.com",
   "audience": "YOUR_MIJIA_ACCESS_AUD",
   "email": "you@example.com",
-  "public_host": "mijia-mcp.matrixfly.org",
+  "public_host": "mcp.matrixfly.org",
   "port": 3001,
   "mijia_socket": "/Users/SHUAI/Services/mcp/mijia/run/broker.sock"
 }

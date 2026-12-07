@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Client URL | `https://mijia-mcp.matrixfly.org/mcp` |
-| Local bind | `127.0.0.1:3001/mcp` |
+| Client URL | `https://mcp.matrixfly.org/MijiaMCP` |
+| Local bind | `127.0.0.1:3001/MijiaMCP` |
 | Auth | Cloudflare Access JWT (`Cf-Access-Jwt-Assertion`) |
 | Tool prefix | `mijia_` (whitelist in `remote/mijia_mcp_http/policy.py`) |
 
