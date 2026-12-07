@@ -1,0 +1,1 @@
+"""Cloudflare Access–protected HTTP Streamable MCP for Mi Home."""
