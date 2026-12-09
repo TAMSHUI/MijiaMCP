@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.personal.mijia-broker</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/SHUAI/Services/mcp/mijia/http/.venv/bin/python</string>
+        <string>-m</string>
+        <string>mijia_mcp_http.mijia_broker</string>
+        <string>--app</string>
+        <string>/Users/SHUAI/Services/mcp/mijia/app</string>
+        <string>--socket-dir</string>
+        <string>/Users/SHUAI/Services/mcp/mijia/run</string>
+        <string>--log-dir</string>
+        <string>/Users/SHUAI/Services/mcp/mijia/logs/broker</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/SHUAI/Services/mcp/mijia/http</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONPATH</key>
+        <string>/Users/SHUAI/Services/mcp/mijia/http</string>
+        <key>MIJIA_DATA_DIR</key>
+        <string>/Users/SHUAI/Services/mcp/mijia/data</string>
+        <key>MIJIA_CACHE_DIR</key>
+        <string>/Users/SHUAI/Services/mcp/mijia/cache</string>
+        <key>MIJIA_LOG_DIR</key>
+        <string>/Users/SHUAI/Services/mcp/mijia/logs</string>
+        <key>MIJIA_ENABLE_QR</key>
+        <string>true</string>
+        <key>MIJIA_QR_OPEN_MODE</key>
+        <string>browser</string>
+        <key>MIJIA_LOG_LEVEL</key>
+        <string>INFO</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+    <key>ExitTimeOut</key>
+    <integer>360</integer>
+    <key>Umask</key>
+    <integer>63</integer>
+    <key>StandardOutPath</key>
+    <string>/dev/null</string>
+    <key>StandardErrorPath</key>
+    <string>/dev/null</string>
+</dict>
+</plist>

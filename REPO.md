@@ -3,10 +3,10 @@
 Canonical repository for the Mi Home MCP server formerly kept under
 `PersonalHub-MCP/mijia/`.
 
-The Access-protected remote mount `/mijia/mcp` and the shared Unix-socket broker
-live in [`PersonalHub-MCP`](https://github.com/TAMSHUI/PersonalHub-MCP)
-(`gateway/mcp_gateway/mijia_broker.py`). This repository is the Mi Home FastMCP
-application source of truth (MIT-derived upstream lineage preserved in `LICENSE`).
+This repository is the Mi Home application **and** the standalone remote HTTP MCP
+(`remote/mijia_mcp_http/`): Cloudflare Access JWT, Streamable HTTP on loopback, and
+the shared Unix-socket broker. It does not require PersonalHub-MCP gateway aggregation.
+See [REMOTE.md](REMOTE.md) and [docs/deploy-remote.md](docs/deploy-remote.md).
 
 GitHub: https://github.com/TAMSHUI/MijiaMCP
 
